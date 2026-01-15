@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toot His Snoot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="section-1" class="scroll-section">
+        <div class="image-container fisheye-warp">
+            <img src="clown.png" alt="Clown - Fisheye Warp" class="clown-image">
+            <button class="nose-button" data-next-section="2"></button>
+        </div>
+    </section>
+
+    <section id="section-2" class="scroll-section">
+        <div class="image-container high-contrast">
+            <img src="clown.png" alt="Clown - B&W High Contrast" class="clown-image">
+            <button class="nose-button" data-next-section="3"></button>
+        </div>
+    </section>
+
+    <section id="section-3" class="scroll-section">
+        <div class="image-container normal">
+            <img src="clown.png" alt="Clown - Normal" class="clown-image">
+            <button class="nose-button" data-next-section="4"></button>
+        </div>
+    </section>
+
+    <section id="section-4" class="scroll-section">
+        <div class="image-container sepia">
+            <img src="clown.png" alt="Clown - Deep Fried" class="clown-image">
+            <button class="nose-button" data-next-section="1"></button>
+        </div>
+    </section>
+
+    <audio id="honk-sound" src="clown-honk.mp3" preload="auto"></audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

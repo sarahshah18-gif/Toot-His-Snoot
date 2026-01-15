@@ -1,0 +1,145 @@
+/* 1. Global Reset and Smooth Scroll */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth snap scrolling behavior */
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    font-family: sans-serif;
+    overflow-x: hidden;
+}
+
+/* 2. Section Styling (Full viewport height) */
+.scroll-section {
+    height: 100vh; /* Full viewport height */
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start; /* Snap scrolling */
+    background-color: #000000;
+}
+
+/* 3. Image Container and Positioning (Edge-to-Edge Fit) */
+.image-container {
+    position: relative;
+    display: block; 
+    width: 100vw; 
+    height: 100vh;
+    max-width: 100%; 
+    max-height: 100vh;
+    overflow: hidden;
+}
+
+.clown-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    box-shadow: none; 
+    max-height: 100%; 
+    transition: filter 0.5s ease-out, transform 0.1s linear; 
+}
+/* style.css */
+
+/* Add the Keyframes for the New Filter Effect (Keyframes are unchanged) */
+@keyframes liquid-glitch {
+     0% {
+        transform: scale(1.05) translateX(0) translateY(0);
+        filter: drop-shadow(2px 2px 5px rgba(255, 0, 0, 0.4));
+    }
+    33% {
+        transform: scale(1.06) translateX(-3px) translateY(2px);
+        filter: drop-shadow(-2px 4px 5px rgba(0, 255, 0, 0.4));
+    }
+    66% {
+        transform: scale(1.04) translateX(3px) translateY(-1px);
+        filter: drop-shadow(4px -2px 5px rgba(0, 0, 255, 0.4));
+    }
+    100% {
+        transform: scale(1.05) translateX(0) translateY(0);
+        filter: drop-shadow(2px 2px 5px rgba(255, 0, 0, 0.4));
+    }
+}
+
+/* 4. Filter Styles */
+
+/* Section 1: Normal */
+.normal .clown-image {
+    filter: none;
+}
+
+/* Section 2: Black and white, High contrast */
+.high-contrast .clown-image {
+    filter: grayscale(100%) contrast(125%) brightness(90%);
+}
+
+/* Section 3 (WAS 1): Liquid Glitch Effect */
+.normal .clown-image {
+   /* Updated duration: 8s / 10 = 0.8s */
+    animation: liquid-glitch 0.8s infinite ease-in-out; 
+    
+    /* Ensure the filter transition is smooth when scrolling in */
+    transition: filter 0.5s ease-out, transform 0.1s linear; 
+}
+/* Section 4: Deep Fried Meme Filter */
+.sepia .clown-image {
+    filter: 
+        brightness(180%)
+        contrast(250%)
+        saturate(500%)
+        hue-rotate(-15deg); 
+}
+
+/* 5. Red Nose Button (INVISIBLE CLICKABLE OVERLAY) */
+.nose-button {
+    /* TUNE THESE VALUES to align with your clown's actual nose */
+    position: absolute;
+    top: 55%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    
+    /* Ensure the button is completely invisible */
+    width: 80px; 
+    height: 80px;
+    border-radius: 50%;
+    background-color: transparent; 
+    border: none; 
+    box-shadow: none; /* Removed any base shadow */
+    
+    cursor: pointer;
+    z-index: 10; 
+    transition: transform 0.15s ease-out; /* Kept smooth transform for functional feedback */
+}
+
+/* Remove all visual feedback when hovering */
+.nose-button:hover {
+    /* KEY CHANGE: Remove glow/shadow on hover */
+    box-shadow: none; 
+    /* Slightly scaling down still works as functional feedback without being visible */
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* Remove all visual feedback when clicking */
+.nose-button:active {
+    /* KEY CHANGE: Ensure no shadow/glow on click */
+    box-shadow: none;
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+/* 6. Fisheye Specific Styling */
+.fisheye-warp {
+    perspective: 700px; /* Provides 3D context for translateZ */
+}
+
+.fisheye-warp .clown-image {
+    /* Initial subtle warp */
+    transform: scale(1.05);
+}
